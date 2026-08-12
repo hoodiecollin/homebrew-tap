@@ -1,25 +1,25 @@
 class Forgedb < Formula
   desc "ForgeDB — an application database generator. Compiles a declarative .forge schema into tailored Rust database code, a TypeScript SDK, and a REST API."
   homepage "https://github.com/hoodiecollin/forgedb"
-  version "0.3.2"
+  version "0.4.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.3.2/forgedb-aarch64-apple-darwin.tar.xz"
-      sha256 "ea2cc74d9f5ee30e432353b2e6f83ecc0c7f292c30b5b607921373faf1cc097f"
+      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.4.0/forgedb-aarch64-apple-darwin.tar.xz"
+      sha256 "8ea84675dc747d68bbaedd4d92c2c6293fd5a1a1e2917c16d29dc36bd387b37c"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.3.2/forgedb-x86_64-apple-darwin.tar.xz"
-      sha256 "65ca1b93f86b8c624acc841f48e427bb4a91a46683596eac2385a33f26fc5b0a"
+      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.4.0/forgedb-x86_64-apple-darwin.tar.xz"
+      sha256 "4e08646001505c841dd04e13915af2c78536445b514ff951565615a554e5b729"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.3.2/forgedb-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "3373787b70c3c5f280290d30899fefa62fb46ce9af15598698fd6838e5c4b978"
+      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.4.0/forgedb-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "59669d295eeb5070814547a28024a119f0a5668537bc7a47314f1bd957958ec4"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.3.2/forgedb-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "c515d794e6f1d566a888c994abd487a60f420af15f939b4fca9a96ac33a3cbb1"
+      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.4.0/forgedb-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "563b37eff18ec1b973200d1de90f5bfb01ad1efb1ddd587e7eb350c48de1bee7"
     end
   end
   license any_of: ["MIT", "Apache-2.0"]
@@ -49,10 +49,18 @@ class Forgedb < Formula
   end
 
   def install
-    bin.install "forgedb", "forgedb-lsp" if OS.mac? && Hardware::CPU.arm?
-    bin.install "forgedb", "forgedb-lsp" if OS.mac? && Hardware::CPU.intel?
-    bin.install "forgedb", "forgedb-lsp" if OS.linux? && Hardware::CPU.arm?
-    bin.install "forgedb", "forgedb-lsp" if OS.linux? && Hardware::CPU.intel?
+    if OS.mac? && Hardware::CPU.arm?
+      bin.install "forgedb", "forgedb-lsp"
+    end
+    if OS.mac? && Hardware::CPU.intel?
+      bin.install "forgedb", "forgedb-lsp"
+    end
+    if OS.linux? && Hardware::CPU.arm?
+      bin.install "forgedb", "forgedb-lsp"
+    end
+    if OS.linux? && Hardware::CPU.intel?
+      bin.install "forgedb", "forgedb-lsp"
+    end
 
     install_binary_aliases!
 
