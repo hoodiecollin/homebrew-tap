@@ -1,25 +1,25 @@
 class Forgedb < Formula
   desc "ForgeDB — an application database generator. Compiles a declarative .forge schema into tailored Rust database code, a TypeScript SDK, and a REST API."
   homepage "https://github.com/hoodiecollin/forgedb"
-  version "0.4.1"
+  version "0.5.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.4.1/forgedb-aarch64-apple-darwin.tar.xz"
-      sha256 "1463072a9f9fb313f4449cb615ed311c6890b54d060e8d82431bc7989ba4f8c0"
+      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.5.0/forgedb-aarch64-apple-darwin.tar.xz"
+      sha256 "9d9193a4b6ce401e8b5181e287d067ee837403acc044b26352ef25896950defb"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.4.1/forgedb-x86_64-apple-darwin.tar.xz"
-      sha256 "bebcefdacd05365ec45fb00784e937091750259d1b9389c8da979b265a8970fb"
+      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.5.0/forgedb-x86_64-apple-darwin.tar.xz"
+      sha256 "da2080d776b733b29861072e9b166f8954fce125d5c0caed298376cac7fe089b"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.4.1/forgedb-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "cbe0c65ef3bf4716c9e6e3a29b16317fac334b2241055970fa4896e8d4a7ef9f"
+      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.5.0/forgedb-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "1fad54712095484457027d35cab5bd2b49f5cc82f176f8d0ea8b85b2994b4d5b"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.4.1/forgedb-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "b4bb91761e7e3b7110f6137bda3ae76bed610dbf9850d60856163eed9e034c44"
+      url "https://github.com/hoodiecollin/forgedb/releases/download/v0.5.0/forgedb-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "e14fb7ee5f9c0348c21d165973dc2263954d1d89fea52e4cd3b65b6e5f63ff73"
     end
   end
   license any_of: ["MIT", "Apache-2.0"]
